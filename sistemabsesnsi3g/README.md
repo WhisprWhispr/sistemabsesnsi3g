@@ -60,6 +60,19 @@ Aplikasi ini dibangun dengan model pengembangan **Incremental** (Tahap 1 s.d. Ta
 
 ---
 
+
+
+
+
+
+
+
+
+
+
+
+
+
 ## 📂 STRUKTUR FOLDER PROYEK
 
 ```
@@ -162,14 +175,6 @@ Sistem_Absensi/
 3. **Buka Aplikasi di Browser**:
    - Akses URL: `http://localhost/Sistem_Absensi/`
 
----
-
-## 🔑 AKUN DEMO BAWAAN SISTEM
-
-| Peran (Role) | Username | Password | Hak Akses |
-|---|---|---|---|
-| **Administrator** | `admin` | `admin123` | Akses penuh Panel Admin, Monitoring, Kelola Data, Rekap, Export, & Pengaturan |
-| **Karyawan** | `karyawan` | `user123` | Akses Dashboard Karyawan, Form Presensi (GPS & Kamera), Riwayat, & Profil |
 
 ---
 
