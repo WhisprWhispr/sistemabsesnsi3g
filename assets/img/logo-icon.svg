@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="absensiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="40%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+
+    <!-- Glowing Accent Gradient -->
+    <linearGradient id="absensiCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+
+    <!-- Emerald Success Gradient -->
+    <linearGradient id="absensiGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="badgeShadow" x="-10%" y="-10%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.35" />
+    </filter>
+  </defs>
+
+  <!-- Base Rounded Squircle -->
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="url(#absensiBg)" filter="url(#badgeShadow)" />
+  <rect x="9.5" y="9.5" width="109" height="109" rx="26.5" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" />
+
+  <!-- Biometric Scanner Bracket (Top-Left) -->
+  <path d="M 30 42 L 30 32 A 4 4 0 0 1 34 28 L 44 28" fill="none" stroke="url(#absensiCyan)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  
+  <!-- Biometric Scanner Bracket (Top-Right) -->
+  <path d="M 84 28 L 94 28 A 4 4 0 0 1 98 32 L 98 42" fill="none" stroke="url(#absensiCyan)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Biometric Scanner Bracket (Bottom-Left) -->
+  <path d="M 30 78 L 30 88 A 4 4 0 0 0 34 92 L 44 92" fill="none" stroke="url(#absensiCyan)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Biometric Fingerprint Arches (Centered) -->
+  <!-- Outer Arch -->
+  <path d="M 44 68 C 44 46, 84 46, 84 68 C 84 78, 80 84, 76 88" 
+        fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.9" />
+
+  <!-- Mid Arch 1 -->
+  <path d="M 50 68 C 50 52, 78 52, 78 68 C 78 74, 75 79, 71 83" 
+        fill="none" stroke="url(#absensiCyan)" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Mid Arch 2 -->
+  <path d="M 56 68 C 56 58, 72 58, 72 68 C 72 74, 69 77, 66 80" 
+        fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" opacity="0.95" />
+
+  <!-- Center Core -->
+  <path d="M 64 63 L 64 72" 
+        fill="none" stroke="url(#absensiCyan)" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Verified Shield / Checkmark Pin (Bottom-Right Accent) -->
+  <g transform="translate(74, 68)">
+    <circle cx="16" cy="16" r="16" fill="url(#absensiGreen)" stroke="#0f172a" stroke-width="3" />
+    <path d="M 10 16 L 14 20 L 22 11" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+</svg>
+

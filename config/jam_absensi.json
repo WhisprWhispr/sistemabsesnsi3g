@@ -1,0 +1,15 @@
+{
+    "pagi": {
+        "jenis_absensi": "pagi",
+        "jam_mulai": "06:00:00",
+        "jam_batas": "08:00:00",
+        "jam_selesai": "12:00:00"
+    },
+    "pulang": {
+        "jenis_absensi": "pulang",
+        "jam_mulai": "16:00:00",
+        "jam_batas": "17:00:00",
+        "jam_selesai": "21:00:00"
+    }
+}
+

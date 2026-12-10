@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="favBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e3a8a" />
+      <stop offset="100%" stop-color="#2563eb" />
+    </linearGradient>
+    <linearGradient id="favCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="favGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <!-- Base Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#favBg)" />
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+
+  <!-- Scanning Brackets -->
+  <path d="M 14 20 L 14 15 A 2 2 0 0 1 16 13 L 21 13" fill="none" stroke="url(#favCyan)" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 43 13 L 48 13 A 2 2 0 0 1 50 15 L 50 20" fill="none" stroke="url(#favCyan)" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 14 38 L 14 43 A 2 2 0 0 0 16 45 L 21 45" fill="none" stroke="url(#favCyan)" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Concentric Fingerprint Rings -->
+  <path d="M 22 34 C 22 22, 42 22, 42 34 C 42 39, 40 43, 37 45" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 26 34 C 26 26, 38 26, 38 34 C 38 38, 36 40, 34 42" fill="none" stroke="url(#favCyan)" stroke-width="2.5" stroke-linecap="round" />
+  <path d="M 32 32 L 32 37" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+
+  <!-- Verification Badge -->
+  <circle cx="46" cy="44" r="9" fill="url(#favGreen)" stroke="#1e3a8a" stroke-width="2" />
+  <path d="M 43 44 L 45 46 L 49 41" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+

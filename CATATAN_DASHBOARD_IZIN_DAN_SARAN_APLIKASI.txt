@@ -1,0 +1,189 @@
+================================================================================
+CATATAN PENGEMBANGAN: SINKRONISASI DASHBOARD IZIN & SARAN MENUJU APLIKASI
+SISTEM ABSENSI KARYAWAN BERBASIS WEB & MOBILE
+================================================================================
+Tanggal Rilis : Selasa, 13 Oktober 2026
+Proyek        : Sistem Absensi Karyawan Berbasis Web & Geolocation
+Kelompok      : KELOMPOK 3G - REKAYASA PERANGKAT LUNAK (RPL)
+Kampus        : Universitas Potensi Utama (UPU) Medan
+================================================================================
+
+BAGIAN 1: PERUBAHAN & FITUR BARU YANG TELAH DIIMPLEMENTASIKAN
+--------------------------------------------------------------------------------
+Berikut adalah integrasi penuh yang baru saja diselesaikan agar permohonan 
+Izin & Cuti yang telah disetujui oleh Admin langsung terhubung dua arah 
+(Sinkron Realtime) ke Dashboard Admin dan Dashboard Karyawan:
+
+1. ADMIN DASHBOARD (admin/dashboard.php)
+   * Menambahkan Query Filter Izin Aktif Hari Ini:
+     Sistem mendeteksi izin karyawan yang berstatus 'disetujui' dan tanggal hari ini
+     berada dalam rentang tanggal_mulai s/d tanggal_selesai.
+   * Penyesuaian Rumus Alpha / Mangkir yang Akurat:
+     Sebelumnya: Total Tidak Hadir = Total Karyawan - Total Yang Sudah Absen
+     Sekarang: Total Tidak Hadir = Total Karyawan - (Total Absen + Total Izin Disetujui)
+     -> Hasil: Karyawan yang sedang izin/cuti resmi TIDAK LAGI dihitung sebagai Alpha!
+   * Kartu Statistik Baru (Metric Card):
+     Menambahkan kartu "IZIN & CUTI HARI INI" berwarna Violet/Purple dengan ikon
+     bi-file-earmark-medical-fill yang menampilkan jumlah karyawan izin disetujui.
+   * Widget Tabel Interaktif "Karyawan Izin & Cuti Aktif Hari Ini":
+     Menampilkan daftar karyawan yang sedang libur izin/cuti lengkap dengan:
+     - Foto profil & Nama karyawan
+     - Departemen & Jabatan
+     - Jenis (Izin / Sakit / Cuti)
+     - Rentang Periode Tanggal
+     - Keterangan / Alasan pengajuan
+     - Catatan Admin
+     - Status "Disetujui"
+     - Tombol cepat "Chat WA" untuk menghubungi karyawan langsung via WhatsApp.
+   * Sinkronisasi Chart.js Donut & Tren Mingguan:
+     Grafik donat dan grafik batang tren 7 hari terakhir kini memuat data "Izin & Cuti"
+     dengan warna ungu (#8b5cf6) yang proporsional.
+
+2. DASHBOARD KARYAWAN (user/dashboard.php)
+   * Deteksi Otomatis Izin Aktif Hari Ini:
+     Sistem memeriksa apakah akun karyawan yang sedang login memiliki permohonan 
+     izin/sakit/cuti yang berstatus 'disetujui' pada hari ini.
+   * Banner Pemberitahuan Status Izin Disetujui:
+     Jika disetujui, di bagian atas dashboard muncul banner eksklusif bergradasi:
+     "Permohonan [Jenis] Anda Telah Disetujui Administrator!"
+     Menampilkan tanggal periode, catatan admin, dan konfirmasi bahwa karyawan 
+     BEBAS DARI KEWAJIBAN ABSEN dan TIDAK DIHITUNG ALPHA.
+   * Header Status Kehadiran Otomatis:
+     Badge status kehadiran hari ini berubah otomatis dari "Belum Absen" menjadi
+     "IZIN / [JENIS] (Disetujui)".
+   * Indikator Ramah pada Kartu Presensi:
+     Pada kartu Absen Pagi, Siang, dan Pulang, jika karyawan belum absen namun izinnya
+     disetujui, muncul lencana: "Disetujui (Bebas Absen)".
+
+3. MODUL PROSES IZIN ADMIN (admin/izin/proses.php)
+   * Integrasi Audit Log Keamanan:
+     Tiap kali Admin menyetujui / menolak izin, sistem secara otomatis mencatat
+     aktivitas tersebut ke tabel `audit_log` (muncul di timeline keamanan dashboard).
+   * Notifikasi WhatsApp Langsung:
+     Saat status diubah menjadi "disetujui", sistem menampilkan pesan sukses disertai
+     tombol instan "Kirim WA ke Karyawan" dengan template pesan resmi terisi otomatis.
+
+4. SINKRONISASI VISUALISASI CHART (assets/js/dashboard.js)
+   * Menambahkan dataset `izin` pada Donut Chart proporsi harian dan Bar Chart tren.
+
+
+================================================================================
+BAGIAN 2: APA SAJA YANG MASIH KURANG DARI WEBSITE INI SEBELUM JADI APLIKASI?
+================================================================================
+Jika sistem absensi ini ingin dipublikasikan ke Google Play Store / Apple App Store, 
+atau dijadikan aplikasi resmi perusahaan/kampus, berikut adalah 10 ASPEK KRUSIAL 
+yang perlu disiapkan dan ditambahkan:
+
+1. PEMBUATAN RESTful API (BACKEND STATELESS)
+   * Kekurangan Saat Ini:
+     Website saat ini menggunakan Server-Side Rendering (SSR) berbasis PHP Native & HTML.
+   * Kebutuhan Aplikasi:
+     Aplikasi mobile membutuhkan API berbasis JSON (REST API / GraphQL) dengan autentikasi
+     token seperti JWT (JSON Web Token) atau OAuth2.
+   * Solusi Tambahan:
+     Buat folder `api/` (contoh: `api/login.php`, `api/absen.php`, `api/izin.php`) yang
+     menerima request POST JSON dan merespons format JSON standar `{status, data, message}`.
+
+2. PENANGANAN FAKE GPS / MOCK LOCATION (KEAMANAN TINGKAT TINGGI)
+   * Kekurangan Saat Ini:
+     Website hanya mengandalkan `navigator.geolocation` bawaan browser. Di smartphone,
+     karyawan dapat dengan mudah mengaktifkan aplikasi Fake GPS / Mock Location dari
+     menu Opsi Pengembang (Developer Options).
+   * Kebutuhan Aplikasi:
+     Pada aplikasi Android (Kotlin/Flutter), wajib ada listener deteksi:
+     `Location.isFromMockProvider()` dan pengecekan apakah Developer Mode aktif.
+     Jika terdeteksi menggunakan Fake GPS, aplikasi harus otomatis memblokir tombol absen.
+
+3. FACE RECOGNITION ASLI & LIVENESS DETECTION (ANTI-SPOOFING)
+   * Kekurangan Saat Ini:
+     Sistem saat ini baru mengambil foto webcam dan mencocokkan wajah via frontend canvas.
+     Karyawan nakal masih berpotensi mengarahkan kamera ke foto orang lain di layar HP lain.
+   * Kebutuhan Aplikasi:
+     Tambahkan fitur Liveness Detection (kedip mata / senyum / toleh kiri-kanan)
+     menggunakan Google ML Kit Face Detection atau TensorFlow Lite di perangkat mobile.
+
+4. PUSH NOTIFICATIONS (FIREBASE CLOUD MESSAGING - FCM)
+   * Kekurangan Saat Ini:
+     Notifikasi baru terlihat saat user membuka browser atau dikirim lewat chat WhatsApp.
+   * Kebutuhan Aplikasi:
+     Aplikasi native membutuhkan Push Notification di background untuk:
+     - Mengingatkan karyawan 15 menit sebelum jam masuk/pulang ("Waktunya Absen!").
+     - Notifikasi seketika saat Admin menyetujui izin/cuti karyawan.
+     - Peringatan jika karyawan berada di luar radius kantor saat jam kerja.
+
+5. OTOMATISASI ALPHA SECARA SISTEMIK (SERVER-SIDE CRON JOB)
+   * Kekurangan Saat Ini:
+     Status "Tidak Hadir / Alpha" saat ini dihitung secara dinamis di tampilan dashboard.
+     Belum ada baris permanen di tabel `absensi` untuk status Alpha.
+   * Kebutuhan Aplikasi:
+     Buat script background worker (Cron Job) yang berjalan otomatis setiap hari pada
+     pukul 18:00 WIB (setelah jam pulang selesai):
+     - Memeriksa karyawan mana yang tidak memiliki catatan absen dan tidak memiliki izin aktif.
+     - Meng-insert baris ke tabel `absensi` dengan `status = 'alpha'` secara otomatis.
+
+6. MANAJEMEN SALDO / KUOTA CUTI TAHUNAN (LEAVE BALANCE)
+   * Kekurangan Saat Ini:
+     Karyawan dapat mengajukan cuti berapa kali pun tanpa ada batasan kuota.
+   * Kebutuhan Aplikasi:
+     - Tambahkan kolom `sisa_cuti` (default misalnya 12 hari/tahun) pada tabel `users`.
+     - Saat admin menyetujui cuti berdurasi 3 hari, kuota `sisa_cuti` otomatis berkurang 3.
+     - Validasi form pengajuan: jika durasi pengajuan > sisa cuti, form otomatis menolak.
+
+7. PROGRESSIVE WEB APP (PWA) ATAU WRAPPER HYBRID (CAPACITOR / CORDOVA)
+   * Jalur Tercepat Jadi Aplikasi:
+     Sebelum membuat full coding Android dari nol, website ini bisa langsung diubah menjadi
+     aplikasi terpasang (Installable App) dengan menambahkan:
+     - `manifest.json` (Nama aplikasi, ikon launcher, theme_color).
+     - `service-worker.js` (Offline caching dan splash screen).
+     - Dibungkus dengan Ionic Capacitor menjadi file `.apk` siap install di Android.
+
+8. VERIFIKASI QR CODE / TANDA TANGAN DIGITAL PADA SURAT IZIN & LAPORAN
+   * Kebutuhan Aplikasi:
+     Saat rekap laporan kehadiran atau surat persetujuan izin dicetak ke PDF, sertakan
+     QR Code verifikasi keaslian dokumen yang jika di-scan mengarah ke link validasi sistem.
+
+9. DETEKSI PERANGKAT TERDAFTAR (DEVICE BINDING / IMEI / MAC LOCK)
+   * Kebutuhan Aplikasi:
+     Mencegah karyawan menitipkan absen ke rekan kerja dengan cara mengunci akun hanya
+     bisa login pada 1 perangkat (Single Device Binding) menggunakan Unique Device ID.
+
+10. MODE OFFLINE DENGAN SINKRONISASI OTOMATIS (OFFLINE-FIRST SYNC)
+    * Kebutuhan Aplikasi:
+      Jika karyawan berada di lokasi tambang, perkebunan, atau basement yang sinyalnya lemah,
+      aplikasi dapat menyimpan foto & koordinat GPS di database lokal perangkat (SQLite),
+      lalu mengirimkannya ke server saat internet kembali terhubung.
+
+
+================================================================================
+BAGIAN 3: DAFTAR FILE YANG TELAH DIMODIFIKASI PADA TAHAP INI
+================================================================================
+1. [admin/dashboard.php]
+   - Query penarikan data izin aktif hari ini (`$karyawan_izin_today`).
+   - Koreksi perhitungan alpha harian agar tidak menduplikasi izin disetujui.
+   - Penambahan kartu metrik "IZIN & CUTI HARI INI".
+   - Penambahan tabel realtime karyawan izin disetujui beserta tombol WhatsApp.
+   - Pengiriman data izin ke Chart.js.
+   - PERBAIKAN LOGIKA ALPHA KARYAWAN BARU:
+     * Sebelumnya: Karyawan yang baru dibuat/di-ACC langsung dihitung Alpha karena
+       rumus $total_karyawan - $total_absen (1 - 0 = 1), dan tren 7 hari lalu menjadi merah semua.
+     * Sekarang:
+       a) Tren 7 hari lalu HANYA menghitung karyawan yang SUDAH terdaftar pada tanggal tersebut (DATE(created_at) <= $tgl_loop). Tanggal sebelum mendaftar TIDAK LAGI merah/alpha.
+       b) Karyawan baru yang terdaftar hari ini (DATE(created_at) = today) dan belum absen TIDAK LAGI dicap Alpha; hari kerja pertamanya efektif mulai besok.
+
+2. [user/dashboard.php]
+   - Query penarikan status permohonan izin aktif karyawan hari ini.
+   - Banner notifikasi kelulusan permohonan izin ("Bebas Kewajiban Absen").
+   - Penyesuaian status kehadiran dan badge kartu absen pagi, siang, dan pulang.
+
+3. [admin/izin/proses.php]
+   - Pencatatan event persetujuan/penolakan izin ke dalam tabel `audit_log`.
+   - Penyediaan pesan feedback interaktif lengkap dengan direct link WhatsApp.
+
+4. [assets/js/dashboard.js]
+   - Penambahan kategori "Izin & Cuti" pada Donut Chart (`chartToday`).
+   - Penambahan baris batang "Izin & Cuti" pada Bar Chart tren 7 hari (`chartTrend`).
+
+5. [CATATAN_DASHBOARD_IZIN_DAN_SARAN_APLIKASI.txt]
+   - Dokumen dokumentasi resmi untuk laporan & presentasi tugas RPL.
+================================================================================
+
