@@ -49,11 +49,12 @@ Aplikasi ini dibangun dengan model pengembangan **Incremental** (Tahap 1 s.d. Ta
 
 ### Flowchart Sistem
 
-![Flowchart Sistem Absensi](flowchart.jpeg)
+<img width="1600" height="1174" alt="flowchart" src="https://github.com/user-attachments/assets/8c7793c6-603e-4236-9c84-515c0d8fe6ef" />
+
 
 ### Use Case Diagram (UML)
 
-![Use Case Diagram Sistem Absensi](uml.jpeg)
+<img width="704" height="672" alt="uml" src="https://github.com/user-attachments/assets/915698b8-8eaa-4762-94a6-40e1f57b4fe9" />
 
 ---
 
